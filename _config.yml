@@ -1,0 +1,49 @@
+# ------------------------------------------------------------------
+# Settings for your portfolio page (Night Sky design)
+#
+# Your words go in index.md, not here.
+# Use this file only to change the language, the colours, or whether
+# search engines may list your page.
+# After you save a change, wait 1-2 minutes, then reload your page.
+# ------------------------------------------------------------------
+
+# LANGUAGE
+# en = English (left to right).
+# ar = Arabic. The page turns right to left, and the buttons and notes
+#      change to Arabic. Write your text in index.md in Arabic as well.
+# (For English AND Arabic, keep en here and add a file named ar.md.)
+lang: en
+
+# COLOURS
+# Keep the quotation marks and the # sign, like this: "#b4a2d6"
+# main_colour:   buttons, links and the glow. Choose a LIGHT colour,
+#                because the page background is dark.
+# accent_colour: star lines and borders. The dark background is mixed from it.
+# soft_colour:   a very light colour for your name and the headings.
+main_colour: "#b4a2d6"
+accent_colour: "#6a6fc0"
+soft_colour: "#eeecfb"
+
+# SEARCH ENGINES
+# false = search engines such as Google are asked NOT to list your page.
+#         This does not make the page private: anyone who has your link
+#         can still open it.
+# true  = search engines may list your page, so people who search
+#         for your name can find it. Choose true only when you are ready.
+show_in_search: false
+
+# ------------------------------------------------------------------
+# Please do not change the lines below. They make the design work.
+# ------------------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - README.md
+  - LICENSE.md

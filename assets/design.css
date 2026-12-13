@@ -1,0 +1,147 @@
+/* Night Sky e-portfolio design. (c) 2026 Elena. CC BY-NC-SA 4.0, see LICENSE.md.
+   You do not need to change this file.
+   Your words go in index.md. Language and colours are set in _config.yml. */
+
+/* ---------- Font (stored in this repository: no outside requests) ---------- */
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:300 600;font-display:swap;src:url(fonts/readex-pro-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0100-017F,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:300 600;font-display:swap;src:url(fonts/readex-pro-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
+/* ---------- Colours ----------
+   The three main colours come from _config.yml. The dark background and the other colours
+   are mixed from them, so the whole page changes when you change those three. */
+:root{
+  --main:#b4a2d6; --accent:#6a6fc0; --soft:#eeecfb;
+  --bg:#271e3d; --panel:#332b52; --line:#464378; --text:#dad5ea; --muted:#aaa1c2;
+  --font:"Readex Pro","Segoe UI",Tahoma,sans-serif;
+}
+@supports (color:color-mix(in srgb,red,blue)){:root{
+  --bg:color-mix(in srgb,var(--accent) 16%,#1a0f24);
+  --panel:color-mix(in srgb,var(--accent) 24%,#22162f);
+  --line:color-mix(in srgb,var(--accent) 50%,#22162f);
+  --text:color-mix(in srgb,var(--soft) 82%,var(--accent));
+  --muted:color-mix(in srgb,var(--main) 90%,var(--bg));
+}}
+
+/* ---------- Basics ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;padding-bottom:92px;background:var(--bg);color:var(--text);font:400 17px/1.7 var(--font);overflow-wrap:break-word}
+a{color:var(--main);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--main);outline-offset:3px}
+img{max-width:100%;height:auto}
+p{margin:0 0 .9em}
+ul,ol{margin:.4em 0 1em;padding-inline-start:1.2em}
+li{margin-bottom:.35em}
+b,strong{font-weight:600;color:var(--soft)}
+em{color:var(--muted)}
+h1,h2,h3{color:var(--soft);font-weight:500}
+h2{margin:0 0 20px;font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.15;letter-spacing:-.01em}
+h3{margin:0;font-size:1.1rem;line-height:1.3}
+.visually-hidden{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;top:-80px;inset-inline-start:12px;z-index:30;padding:8px 14px;border-radius:8px;background:var(--text);color:var(--bg)}
+.skip:focus{top:12px}
+.example-banner{margin:0;padding:8px 16px;background:var(--text);color:var(--bg);font-size:.85rem;line-height:1.5;text-align:center}
+.example-banner strong{font-weight:600;color:inherit}
+.example-banner code{font-size:.95em}
+.example-banner p{margin:0}
+
+/* Thin bar at the top that fills as you scroll (newer browsers only). Other movement stops within five seconds. */
+.progress{display:none}
+@supports (animation-timeline:scroll()){
+  .progress{display:block;position:fixed;z-index:20;top:0;left:0;right:0;height:3px;background:var(--main);transform-origin:0 50%;animation:grow linear both;animation-timeline:scroll(root)}
+  [dir=rtl] .progress{transform-origin:100% 50%}
+  @keyframes grow{from{transform:scaleX(0)}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+
+/* ---------- Top of the page: stars, initials (or photo), name ---------- */
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:92vh;min-height:92svh}
+.sky{position:absolute;top:0;right:0;width:min(760px,100%);height:auto;opacity:.6;pointer-events:none}
+[dir=rtl] .sky{right:auto;left:0;transform:scaleX(-1)}
+.sky path{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.6s .5s ease-out forwards}
+.sky circle{fill:var(--soft);animation:twinkle 2.2s ease-in-out 2}
+.sky circle:nth-of-type(2n){animation-delay:.3s}
+.sky circle:nth-of-type(3n){animation-delay:.6s}
+.hero-inner{position:relative;width:100%;max-width:1080px;margin:0 auto;padding:96px 22px 64px}
+.avatar{display:grid;place-items:center;width:68px;height:68px;margin-bottom:34px;border-radius:50%;background:var(--soft);color:var(--bg);font-size:1.4rem;font-weight:600;box-shadow:0 0 0 8px var(--panel),0 0 48px 6px var(--main);animation:rise .7s both}
+.avatar.has-photo{position:relative;width:124px;height:124px;background:var(--panel)}
+.avatar.has-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hero-text h1{margin:0;color:var(--soft);font-size:clamp(2.8rem,11vw,6.4rem);font-weight:600;line-height:.98;letter-spacing:-.035em;animation:rise .7s .12s both}
+.hero-text > p{max-width:46ch;margin:0 0 26px;animation:rise .7s .34s both}
+.hero-text > h1 + p{max-width:none;margin:22px 0 8px;color:var(--main);font-size:clamp(1.05rem,2.6vw,1.35rem);animation-delay:.24s}
+.actions{display:flex;flex-wrap:wrap;gap:10px;animation:rise .7s .44s both}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1.5px solid var(--main);border-radius:999px;background:var(--main);color:var(--bg);font:500 1rem var(--font);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px -10px var(--main)}
+.btn.ghost{background:transparent;color:var(--soft)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes twinkle{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.sky path{stroke-dashoffset:0}}
+
+/* ---------- Floating menu at the bottom: easy to reach with a thumb ---------- */
+nav{position:fixed;z-index:10;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:2px;width:max-content;max-width:calc(100% - 24px);overflow-x:auto;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);box-shadow:0 14px 34px -14px #000;scrollbar-width:none}
+nav a{flex:none;padding:10px 13px;border-radius:999px;color:var(--text);font-size:.9rem;text-decoration:none}
+nav a:hover{background:var(--line);color:var(--soft)}
+
+/* ---------- The sections ---------- */
+main{display:grid;grid-template-columns:minmax(0,1fr);column-gap:56px;max-width:1080px;margin:0 auto;padding:24px 22px 32px}
+.sec{margin-bottom:72px;scroll-margin-top:24px}
+.sec-about p:first-of-type{color:var(--soft);font-size:clamp(1.2rem,2.8vw,1.5rem);font-weight:300;line-height:1.5}
+.sec-goal{align-self:start;padding:28px;border:1px solid var(--line);border-radius:26px;background:var(--panel);box-shadow:inset 0 0 70px -40px var(--main)}
+.sec-goal h2{color:var(--main);font-size:1.35rem}
+.grid{display:grid;gap:16px}
+.card{padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--panel);transition:border-color .25s}
+.card:hover{border-color:var(--main)}
+.card h3{margin-bottom:10px;font-size:1.25rem}
+.card > p:last-child{margin-bottom:0}
+.card img{border-radius:14px}
+.item{position:relative;margin-inline-start:6px;padding-bottom:26px;padding-inline-start:28px;border-inline-start:1px solid var(--line)}
+.item:last-of-type{border-inline-start-color:transparent}
+.item::before{content:"";position:absolute;inset-inline-start:-7px;top:5px;width:13px;height:13px;border:2px solid var(--main);border-radius:50%;background:var(--bg)}
+.item h3 + p{margin-top:.2em}
+.sec-skills ul{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 22px;padding:0;list-style:none}
+.sec-skills li{margin:0;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:.95rem;line-height:1.4}
+.sec-skills h3,.sec-languages h3{margin-top:4px;color:var(--muted);font-size:.95rem;font-weight:400}
+.sec-contact{padding-top:40px;border-top:1px solid var(--line)}
+.sec-contact a{color:var(--soft);font-size:clamp(1rem,4.4vw,1.7rem);overflow-wrap:anywhere}
+footer{max-width:1080px;margin:0 auto;padding:24px 22px 40px;color:var(--muted);font-size:.85rem}
+footer p{margin:0 0 .5em}
+footer em{color:inherit}
+
+/* ---------- Arabic and other right-to-left pages ---------- */
+[dir=rtl] .hero-text h1,[dir=rtl] h2{letter-spacing:0}
+[dir=rtl] .hero-text h1{line-height:1.25}
+[dir=rtl] em{font-style:normal}
+
+/* ---------- Larger screens: two columns ---------- */
+@media (min-width:860px){
+  main{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  main > .sec{grid-column:1 / -1}
+  main > .sec-about,main > #experience,main > .sec-skills{grid-column:1}
+  main > .sec-goal,main > #education,main > .sec-languages{grid-column:2}
+  .grid{grid-template-columns:1fr 1fr}
+  .card:first-child:nth-last-child(odd){grid-column:1 / -1}
+  .sky{opacity:.9}
+}
+
+/* ---------- Save as PDF (print) ---------- */
+@media print{
+  nav,.actions,.skip,.progress,.example-banner,.avatar,.sky{display:none !important}
+  *,*::before,*::after{animation:none !important}
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.45;padding:0}
+  .hero{display:block;min-height:0}
+  .hero-inner{padding:0 0 10px}
+  .hero-text h1{font-size:24pt}
+  h1,h2,h3,a,b,strong,.hero-text > h1 + p,.sec-about p:first-of-type{color:#000 !important}
+  em{color:#333}
+  main,.sec{display:block}
+  .sec,.sec-goal,.card,.sec-contact{margin:0 0 10px;padding:6px 0;border:none;border-radius:0;background:#fff;box-shadow:none;color:#000}
+  .grid{display:block}
+  .sec-skills ul{gap:4px 6px}
+  .sec-skills li{background:none;border:none;padding:0;padding-inline-end:10px}
+  h2{break-after:avoid;font-size:15pt !important;margin:10px 0 6px !important}
+  .item,.card{break-inside:avoid}
+  .item{padding-bottom:8px}
+  .sec-about p:first-of-type{font-size:12pt}
+  footer{padding:10px 0 0}
+}

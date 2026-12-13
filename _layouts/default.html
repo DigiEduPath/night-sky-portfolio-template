@@ -1,0 +1,221 @@
+{%- comment -%}
+  E-portfolio layout for the Night Sky, Archway and Blueprint designs.
+  (c) 2026 Elena. CC BY-NC-SA 4.0, see LICENSE.md.
+  You do not need to change this file.
+  Your words go in index.md. Language, colours and search settings are in _config.yml.
+
+  How it works: GitHub turns index.md into HTML. This file cuts that HTML at every
+  section heading (##), wraps each part in the Archway design, builds the menu from
+  the headings, and puts the part labelled {#footer} at the bottom of the page.
+{%- endcomment -%}
+
+{%- comment -%} 1. Language. index.md uses the language in _config.yml.
+     A page in a file named ar.md is always Arabic (right to left), and en.md is always English.
+     When both languages exist, each page shows a button that opens the other one. {%- endcomment -%}
+{%- assign site_lang = site.lang | default: "en" | strip | downcase -%}
+{%- if site_lang == "arabic" or site_lang == "العربية" or site_lang == "عربي" -%}{%- assign site_lang = "ar" -%}{%- endif -%}
+{%- assign lang = site_lang -%}
+{%- if page.name == "ar.md" -%}{%- assign lang = "ar" -%}{%- elsif page.name == "en.md" -%}{%- assign lang = "en" -%}{%- endif -%}
+{%- if page.lang -%}{%- assign lang = page.lang | strip | downcase -%}{%- endif -%}
+{%- assign dir = "ltr" -%}
+{%- if lang == "ar" -%}{%- assign dir = "rtl" -%}{%- endif -%}
+{%- assign ar_page = site.pages | where: "name", "ar.md" | first -%}
+{%- assign en_page = site.pages | where: "name", "en.md" | first -%}
+{%- assign switch_href = "" -%}
+{%- assign switch_lang = "" -%}
+{%- if page.name == "ar.md" or page.name == "en.md" -%}
+  {%- assign switch_href = "./" -%}
+  {%- assign switch_lang = site_lang -%}
+{%- elsif ar_page and lang != "ar" -%}
+  {%- assign switch_href = "ar.html" -%}
+  {%- assign switch_lang = "ar" -%}
+{%- elsif en_page and lang == "ar" -%}
+  {%- assign switch_href = "en.html" -%}
+  {%- assign switch_lang = "en" -%}
+{%- endif -%}
+{%- if switch_lang == "ar" -%}{%- assign switch_label = "العربية" -%}{%- else -%}{%- assign switch_label = "English" -%}{%- endif -%}
+{%- if dir == "rtl" -%}
+  {%- assign t_skip = "انتقال إلى المحتوى" -%}
+  {%- assign t_nav = "أقسام الصفحة" -%}
+  {%- assign t_contact = "تواصل معي" -%}
+  {%- assign t_pdf = "حفظ بصيغة PDF" -%}
+  {%- assign t_updated = "آخر تحديث" -%}
+  {%- assign t_portfolio = "ملف الأعمال" -%}
+  {%- capture t_example -%}<strong>مثال تدريبي.</strong> آمنة النور شخصية خيالية. لجعل هذه الصفحة صفحتك، يُرجى استبدال نصها بنصك في الملف <code>index.md</code>. ستختفي هذه الملاحظة عند حذف كل نصها.{%- endcapture -%}
+  {%- capture t_left -%}<strong>اقتربت من النهاية.</strong> بعض نص آمنة التدريبي ما زال في هذه الصفحة. يُرجى استبداله بنصك في الملف <code>index.md</code>، وستختفي هذه الملاحظة بعد ذلك.{%- endcapture -%}
+  {%- assign months = "يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر" | split: "|" -%}
+{%- else -%}
+  {%- assign t_skip = "Skip to content" -%}
+  {%- assign t_nav = "Sections" -%}
+  {%- assign t_contact = "Contact me" -%}
+  {%- assign t_pdf = "Save as PDF" -%}
+  {%- assign t_updated = "Last updated" -%}
+  {%- assign t_portfolio = "Portfolio" -%}
+  {%- capture t_example -%}<strong>Training example.</strong> Amna Elnour is a fictional person. To make this page yours, replace her text with your own in <code>index.md</code>. This note disappears when all of her text is gone.{%- endcapture -%}
+  {%- capture t_left -%}<strong>Almost there.</strong> Some of Amna’s example text is still on this page. Replace it with your own in <code>index.md</code>, and this note disappears.{%- endcapture -%}
+  {%- assign months = "January|February|March|April|May|June|July|August|September|October|November|December" | split: "|" -%}
+{%- endif -%}
+{%- assign month_index = site.time | date: "%m" | minus: 1 -%}
+{%- assign year = site.time | date: "%Y" -%}
+{%- capture updated -%}{{ months[month_index] }} {{ year }}{%- endcapture -%}
+
+{%- comment -%} 2. Colours from _config.yml. A colour that is not written like "#5d2e46" is ignored,
+     and the design's own colour is used instead. {%- endcomment -%}
+{%- assign colour_css = "" -%}
+{%- assign colour_names = "main|accent|soft" | split: "|" -%}
+{%- for n in colour_names -%}
+  {%- assign key = n | append: "_colour" -%}
+  {%- assign key_us = n | append: "_color" -%}
+  {%- assign c = site[key] | default: site[key_us] | default: "" | strip | downcase -%}
+  {%- assign c_first = c | slice: 0 -%}
+  {%- assign c_size = c | size -%}
+  {%- if c_first != "#" and c_size == 6 -%}{%- assign c = "#" | append: c -%}{%- endif -%}
+  {%- assign c_first = c | slice: 0 -%}
+  {%- assign c_size = c | size -%}
+  {%- assign c_ok = false -%}
+  {%- if c_first == "#" -%}{%- if c_size == 7 or c_size == 4 -%}{%- assign c_ok = true -%}{%- endif -%}{%- endif -%}
+  {%- if c_ok -%}{%- capture colour_css -%}{{ colour_css }}--{{ n }}:{{ c }};{%- endcapture -%}{%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} 3. Is some of Amna's example text still on the page? {%- endcomment -%}
+{%- assign example_marks = "Amna Elnour|آمنة النور|my focus is safe water|Public Health Engineering, starting in 2027|slow sand filter|Water-Quality Monitor" | split: "|" -%}
+{%- assign example_left = false -%}
+{%- for m in example_marks -%}{%- if content contains m -%}{%- assign example_left = true -%}{%- endif -%}{%- endfor -%}
+
+{%- comment -%} 4. The top part (your name, headline and goal line) is everything before the first ## heading {%- endcomment -%}
+{%- assign parts = content | split: "<h2" -%}
+{%- assign hero = parts | first | default: "" -%}
+{%- assign photo = "" -%}
+{%- if hero contains "<img" -%}
+  {%- assign img_parts = hero | split: "<img" -%}
+  {%- assign img_attrs = img_parts[1] | split: ">" | first -%}
+  {%- assign photo = "<img" | append: img_attrs | append: ">" -%}
+  {%- assign hero = hero | remove_first: photo | remove: "<p></p>" -%}
+{%- endif -%}
+{%- assign name = "" -%}
+{%- if hero contains "</h1>" -%}
+  {%- assign name_html = hero | split: "</h1>" | first | split: "<h1" | last -%}
+  {%- assign name = "<h1" | append: name_html | strip_html | strip -%}
+{%- endif -%}
+{%- assign initials = "" -%}
+{%- assign words = name | split: " " -%}
+{%- if words.size > 0 -%}
+  {%- assign initials = words.first | slice: 0 | upcase -%}
+  {%- if words.size > 1 and dir == "ltr" -%}
+    {%- assign second = words.last | slice: 0 | upcase -%}
+    {%- assign initials = initials | append: second -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign description = hero | split: "</h1>" | last | strip_html | normalize_whitespace | strip | truncate: 180 | replace: '"', "&quot;" -%}
+{%- if name != "" -%}
+  {%- capture page_title -%}{{ name }} – {{ t_portfolio }}{%- endcapture -%}
+{%- else -%}
+  {%- assign page_title = site.title | default: t_portfolio -%}
+{%- endif -%}
+
+{%- comment -%} 5. The sections. The label in {#...} at the end of a ## heading chooses the style. {%- endcomment -%}
+{%- assign nav_html = "" -%}
+{%- assign main_html = "" -%}
+{%- assign footer_html = "" -%}
+{%- assign contact_id = "" -%}
+{%- for part in parts offset: 1 -%}
+  {%- assign head = part | split: ">" | first -%}
+  {%- assign sid = "" -%}
+  {%- if head contains 'id="' -%}{%- assign sid = head | split: 'id="' | last | split: '"' | first -%}{%- endif -%}
+  {%- if sid == "" -%}{%- assign sid = "section-" | append: forloop.index -%}{%- endif -%}
+  {%- assign rest = part | remove_first: head -%}
+  {%- assign label = "<h2" | append: part | split: "</h2>" | first | strip_html | strip -%}
+  {%- assign label_attr = label | replace: '"', "&quot;" -%}
+  {%- case sid -%}
+    {%- when "about", "about-me" -%}{%- assign kind = "about" -%}
+    {%- when "goal", "my-goal", "what-i-am-looking-for" -%}{%- assign kind = "goal" -%}
+    {%- when "projects", "my-projects" -%}{%- assign kind = "projects" -%}
+    {%- when "skills", "my-skills" -%}{%- assign kind = "skills" -%}
+    {%- when "languages", "languages-and-certificates" -%}{%- assign kind = "languages" -%}
+    {%- when "contact", "contact-me" -%}{%- assign kind = "contact" -%}
+    {%- when "footer", "about-this-page" -%}{%- assign kind = "footer" -%}
+    {%- else -%}{%- assign kind = "list" -%}
+  {%- endcase -%}
+  {%- if kind == "footer" -%}
+    {%- capture footer_html -%}<h2 class="visually-hidden"{{ rest }}{%- endcapture -%}
+  {%- else -%}
+    {%- if kind == "contact" -%}{%- assign contact_id = sid -%}{%- endif -%}
+    {%- capture nav_html -%}{{ nav_html }}<a href="#{{ sid }}">{{ label }}</a>{%- endcapture -%}
+    {%- assign wrap = "" -%}
+    {%- if rest contains "<h3" -%}
+      {%- if kind == "projects" -%}{%- assign wrap = "card" -%}{%- elsif kind == "list" -%}{%- assign wrap = "item" -%}{%- endif -%}
+    {%- endif -%}
+    {%- capture section_html -%}
+<section class="sec sec-{{ kind }}" id="{{ sid }}" aria-labelledby="{{ sid }}-title">
+{%- if wrap == "" %}
+<h2 id="{{ sid }}-title"{{ rest }}
+{%- else -%}
+{%- assign subs = rest | split: "<h3" %}
+<h2 id="{{ sid }}-title"{{ subs.first }}
+{%- if wrap == "card" %}<div class="grid" role="group" aria-label="{{ label_attr }}" tabindex="0">{% endif -%}
+{%- for s in subs offset: 1 %}
+<div class="{{ wrap }}"><h3{{ s }}</div>
+{%- endfor -%}
+{%- if wrap == "card" %}</div>{% endif -%}
+{%- endif %}
+</section>
+{%- endcapture -%}
+    {%- capture main_html -%}{{ main_html }}
+{{ section_html }}{%- endcapture -%}
+  {%- endif -%}
+{%- endfor -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ description }}">
+{%- unless site.show_in_search == true %}
+<meta name="robots" content="noindex">
+{%- endunless %}
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/design.css">
+{%- if colour_css != "" %}
+<style>:root{ {{- colour_css -}} }</style>
+{%- endif %}
+</head>
+<body>
+{%- if example_left %}
+<aside class="example-banner"><p>{% if name contains "Amna Elnour" or name contains "آمنة النور" %}{{ t_example }}{% else %}{{ t_left }}{% endif %}</p></aside>
+{%- endif %}
+<a class="skip" href="#main">{{ t_skip }}</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="hero">
+<svg class="sky" viewBox="0 0 640 420" aria-hidden="true" focusable="false"><path d="M330 150 430 70 520 120 490 210 590 250 545 340M490 210 400 270"/><circle cx="330" cy="150" r="3"/><circle cx="430" cy="70" r="4"/><circle cx="520" cy="120" r="3"/><circle cx="490" cy="210" r="3"/><circle cx="590" cy="250" r="3.5"/><circle cx="545" cy="340" r="3"/><circle cx="400" cy="270" r="3"/><circle cx="360" cy="40" r="1"/><circle cx="610" cy="60" r="1.2"/><circle cx="270" cy="250" r="1"/><circle cx="620" cy="390" r="1"/><circle cx="450" cy="370" r="1.2"/><circle cx="560" cy="30" r="1"/><circle cx="380" cy="340" r="1"/></svg>
+<header class="hero-inner">
+<div class="avatar{% if photo != "" %} has-photo{% endif %}"{% if photo == "" %} aria-hidden="true"{% endif %}>{% if photo != "" %}{{ photo }}{% else %}{{ initials }}{% endif %}</div>
+<div class="hero-text">
+{{ hero }}
+<div class="actions">
+{%- if contact_id != "" %}
+<a class="btn" href="#{{ contact_id }}">{{ t_contact }}</a>
+{%- endif %}
+<button class="btn ghost" type="button" onclick="window.print()">{{ t_pdf }}</button>
+{%- if switch_href != "" %}
+<a class="btn ghost" href="{{ switch_href }}" hreflang="{{ switch_lang }}" lang="{{ switch_lang }}">{{ switch_label }}</a>
+{%- endif %}
+</div>
+</div>
+</header>
+</div>
+{%- if nav_html != "" %}
+<nav aria-label="{{ t_nav }}">{{ nav_html }}</nav>
+{%- endif %}
+<main id="main">
+{{- main_html }}
+</main>
+<footer>
+{{ footer_html }}
+<p class="updated">{{ t_updated }}: {{ updated }}</p>
+</footer>
+</body>
+</html>
