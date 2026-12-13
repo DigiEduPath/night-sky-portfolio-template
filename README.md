@@ -102,6 +102,6 @@ A photo is optional. Think first: a photo makes you easier to recognise, and it 
 
 ## Licence
 
-The Night Sky design is © 2026 Elena and licensed under CC BY-NC-SA 4.0, with an extra permission: you may use it free for your own personal portfolio, without credit. Your words and photos belong to you. See [LICENSE.md](LICENSE.md).
+The Night Sky design is © 2026 Elena Paspel and licensed under CC BY-NC-SA 4.0, with an extra permission: you may use it free for your own personal portfolio, without credit. Your words and photos belong to you. See [LICENSE.md](LICENSE.md).
 
 The template is provided free of charge and as is, without any warranty. As far as the law allows, the author is not liable for any loss, damage or harm that results from using it. Each person who uses it is responsible for their own online safety and for what they publish.
