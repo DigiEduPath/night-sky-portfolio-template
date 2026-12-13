@@ -30,4 +30,4 @@ Each person who uses it is responsible for their own online safety, for what the
 
 ## AI use declaration
 
-This template was prepared with the help of generative AI tools for drafting, formatting and coding. The author reviewed, adapted and checked it and is responsible for it.
+This template was prepared with the help of generative AI tools for drafting, formatting and coding.
